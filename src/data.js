@@ -8,39 +8,59 @@ export const business = {
   email: 'r8distribuidores@hotmail.com',
   zone: 'Delivery. El costo depende de la distancia',
   hours: 'Atención por WhatsApp las 24 horas',
+  // Contador de visitas: funciona solo, sin cuenta. Opcional: si creas una cuenta gratis en
+  // goatcounter.com, pon aquí tu código para ver además estadísticas (países, celular, etc.).
+  goatcounter: '',
 }
 
 // Crea el enlace de WhatsApp con el mensaje ya escrito
 export const waLink = (text) =>
   `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(text)}`
 
-// Categorías del catálogo (cada una funciona como filtro).
-// "icon" elige el dibujo: flask, dropper, jar, scale, cross
-// Si solo hay una categoría con productos, los filtros no se muestran.
-export const categories = [
-  { name: 'Material médico', icon: 'cross', text: 'Descartables y de uso clínico' },
-]
-
-// Cada producto: cat (debe coincidir con una categoría), name, use (para qué sirve)
-// y, si quieres, pres (presentación). Si no pones pres, no se muestra esa fila.
-export const products = [
-  { cat: 'Material médico', name: 'Guantes', use: 'Guantes descartables para procedimientos.' },
-  { cat: 'Material médico', name: 'Preservativos', use: 'Consulta modelos y presentaciones por WhatsApp.' },
-  { cat: 'Material médico', name: 'Papel térmico', use: 'Papel térmico para impresión de equipos médicos.' },
-  { cat: 'Material médico', name: 'Gel', use: 'Consulta tipos y presentaciones por WhatsApp.' },
-  { cat: 'Material médico', name: 'Papel de camilla', use: 'Papel descartable para camilla.' },
-  { cat: 'Material médico', name: 'Sabanillas', use: 'Sabanillas descartables.' },
-]
+// La lista de productos del catálogo está en src/inventory.js
 
 export const reasons = [
   { title: 'Trato directo', text: 'Hablas con quien te atiende, sin intermediarios.' },
   { title: 'Respuesta rápida', text: 'Cotizamos y confirmamos disponibilidad por WhatsApp.' },
   { title: 'Entrega coordinada', text: 'Enviamos por delivery; el costo depende de la distancia.' },
-  { title: 'Asesoría', text: 'Te orientamos para elegir el insumo o material adecuado.' },
+ 
 ]
 
 export const steps = [
   { title: 'Escríbenos', text: 'Cuéntanos qué producto necesitas y la cantidad aproximada.' },
   { title: 'Recibe tu cotización', text: 'Te enviamos precio y disponibilidad.' },
   { title: 'Confirma y recibe', text: 'Coordinamos el pago y te lo llevamos por delivery.' },
+]
+
+// Carrusel de la portada. Para usar fotos propias, reemplaza los archivos de
+// public/carrusel/ (puedes usar .jpg: cambia también el nombre en "image").
+// "category" es la categoría del catálogo que se abre con "Ver productos".
+export const slides = [
+  {
+    tag: 'Insumos químicos',
+    title: 'Activos y materias primas de alta calidad',
+    text: 'Principios activos, ácidos, vitaminas y excipientes para farmacia y cosmética.',
+    image: 'carrusel/insumos-quimicos.svg',
+    alt: 'Matraces y frascos de laboratorio con insumos químicos',
+    category: 'Activos farmacéuticos y cosméticos',
+    tone: 'blue',
+  },
+  {
+    tag: 'Preparados magistrales',
+    title: 'Todo para tus fórmulas magistrales',
+    text: 'Bases, emulsionantes, ceras y excipientes para cremas, cápsulas y geles.',
+    image: 'carrusel/preparados-magistrales.svg',
+    alt: 'Mortero, cápsulas y potes de crema para preparados magistrales',
+    category: 'Excipientes',
+    tone: 'red',
+  },
+  {
+    tag: 'Material médico',
+    title: 'Material para consultorios ecográficos',
+    text: 'Guantes, gel y papel para ecografía, papel sabanilla y más.',
+    image: 'carrusel/material-medico.svg',
+    alt: 'Guantes, gel para ecografía y rollo de papel térmico',
+    category: 'Material médico',
+    tone: 'deep',
+  },
 ]
